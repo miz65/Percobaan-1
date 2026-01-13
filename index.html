@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up FF & ML - Instan & Aman</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --ml-color: #ff4655;
+            --ff-color: #ff9900;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f0f0f0;
+            --success: #00b894;
+            --gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #6a11cb;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            background: linear-gradient(rgba(22, 33, 62, 0.9), rgba(22, 33, 62, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #e0e0e0;
+        }
+
+        .highlight-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border-left: 4px solid #6a11cb;
+            margin-top: 20px;
+        }
+
+        .highlight-box i {
+            color: #00b894;
+            font-size: 20px;
+        }
+
+        /* Game Cards */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .game-card {
+            background: var(--darker);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ml .game-icon {
+            background: linear-gradient(135deg, var(--ml-color), #ff6b6b);
+        }
+
+        .ff .game-icon {
+            background: linear-gradient(135deg, var(--ff-color), #ffcc00);
+        }
+
+        .game-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .game-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .ml .game-title {
+            color: var(--ml-color);
+        }
+
+        .ff .game-title {
+            color: var(--ff-color);
+        }
+
+        .game-items {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+        }
+
+        .item:hover {
+            background: rgba(106, 17, 203, 0.2);
+            transform: scale(1.05);
+        }
+
+        .item-name {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .ml .item-price {
+            color: var(--ml-color);
+        }
+
+        .ff .item-price {
+            color: var(--ff-color);
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 0 0 15px 15px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-buy:hover {
+            letter-spacing: 1px;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--darker);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+
+        .dana-icon {
+            background: linear-gradient(135deg, #008fe5, #00b0ff);
+        }
+
+        .gopay-icon {
+            background: linear-gradient(135deg, #00a64f, #00d46a);
+        }
+
+        .payment-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .payment-detail {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #aaa;
+        }
+
+        .detail-value {
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Steps Section */
+        .steps-section {
+            margin-bottom: 50px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .step {
+            background: var(--darker);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .step-desc {
+            color: #bbb;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 40px 0 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .contact-item i {
+            color: #6a11cb;
+            font-size: 18px;
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 14px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--darker);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6a11cb;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 26px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .game-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-card {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>TOPUP<span>GAME</span></h1>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#games">Game</a></li>
+                    <li><a href="#payment">Pembayaran</a></li>
+                    <li><a href="#steps">Cara Order</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>TOP UP FREE FIRE & MOBILE LEGENDS</h2>
+            <p>Isi diamond ML dan koin FF dengan harga termurah, proses instan hanya 1-3 menit setelah pembayaran. Pembayaran aman via Dana & GoPay.</p>
+            <div class="highlight-box">
+                <i class="fas fa-bolt"></i>
+                <span>Proses Cepat 1-3 Menit</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games">
+        <div class="container">
+            <h2 class="section-title">Pilih Game & Nominal</h2>
+            
+            <div class="games-container">
+                <!-- Mobile Legends -->
+                <div class="game-card ml">
+                    <div class="game-header">
+                        <div class="game-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <h3 class="game-title">MOBILE LEGENDS</h3>
+                            <p style="color: #aaa; font-size: 14px;">Diamond & Skin Voucher</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-items">
+                        <div class="item" data-game="ML" data-price="5000" data-name="5 Diamond">
+                            <div class="item-name">5 Diamond</div>
+                            <div class="item-price">Rp 5.000</div>
+                        </div>
+                        <div class="item" data-game="ML" data-price="12000" data-name="12 Diamond">
+                            <div class="item-name">12 Diamond</div>
+                            <div class="item-price">Rp 12.000</div>
+                        </div>
+                        <div class="item" data-game="ML" data-price="30000" data-name="30 Diamond">
+                            <div class="item-name">30 Diamond</div>
+                            <div class="item-price">Rp 30.000</div>
+                        </div>
+                        <div class="item" data-game="ML" data-price="50000" data-name="50 Diamond">
+                            <div class="item-name">50 Diamond</div>
+                            <div class="item-price">Rp 50.000</div>
+                        </div>
+                        <div class="item" data-game="ML" data-price="100000" data-name="100 Diamond">
+                            <div class="item-name">100 Diamond</div>
+                            <div class="item-price">Rp 100.000</div>
+                        </div>
+                        <div class="item" data-game="ML" data-price="200000" data-name="200 Diamond">
+                            <div class="item-name">200 Diamond</div>
+                                                        <div class="item-price">Rp 200.000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-buy" data-game="Mobile Legends">BELI DIAMOND ML</button>
+                </div>
+                
+                <!-- Free Fire -->
+                <div class="game-card ff">
+                    <div class="game-header">
+                        <div class="game-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="game-title">FREE FIRE</h3>
+                            <p style="color: #aaa; font-size: 14px;">Diamond & Koin Free Fire</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-items">
+                        <div class="item" data-game="FF" data-price="2000" data-name="5 Diamond">
+                            <div class="item-name">5 Diamond</div>
+                            <div class="item-price">Rp 2.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="5000" data-name="12 Diamond">
+                            <div class="item-name">12 Diamond</div>
+                            <div class="item-price">Rp 5.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="12000" data-name="30 Diamond">
+                            <div class="item-name">30 Diamond</div>
+                            <div class="item-price">Rp 12.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="30000" data-name="70 Diamond">
+                            <div class="item-name">70 Diamond</div>
+                            <div class="item-price">Rp 30.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="50000" data-name="140 Diamond">
+                            <div class="item-name">140 Diamond</div>
+                            <div class="item-price">Rp 50.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="100000" data-name="285 Diamond">
+                            <div class="item-name">285 Diamond</div>
+                            <div class="item-price">Rp 200.000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-buy" data-game="Mobile Legends">BELI DIAMOND ML</button>
+                </div>
+                
+                <!-- Free Fire -->
+                <div class="game-card ff">
+                    <div class="game-header">
+                        <div class="game-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="game-title">FREE FIRE</h3>
+                            <p style="color: #aaa; font-size: 14px;">Diamond & Koin Free Fire</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-items">
+                        <div class="item" data-game="FF" data-price="2000" data-name="5 Diamond">
+                            <div class="item-name">5 Diamond</div>
+                            <div class="item-price">Rp 2.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="5000" data-name="12 Diamond">
+                            <div class="item-name">12 Diamond</div>
+                            <div class="item-price">Rp 5.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="12000" data-name="30 Diamond">
+                            <div class="item-name">30 Diamond</div>
+                            <div class="item-price">Rp 12.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="30000" data-name="70 Diamond">
+                            <div class="item-name">70 Diamond</div>
+                            <div class="item-price">Rp 30.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="50000" data-name="140 Diamond">
+                            <div class="item-name">140 Diamond</div>
+                            <div class="item-price">Rp 50.000</div>
+                        </div>
+                        <div class="item" data-game="FF" data-price="100000" data-name="285 Diamond">
+                            <div class="item-name">285 Diamond</div>
+                            <div class="item-price">Rp 100.000</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-buy" data-game="Free Fire">BELI DIAMOND FF</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section id="payment">
+        <div class="container">
+            <h2 class="section-title">Metode Pembayaran</h2>
+            
+            <div class="payment-section">
+                <div class="payment-grid">
+                    <!-- Dana -->
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <div class="payment-icon dana-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div>
+                                <h3 class="payment-name">DANA</h3>
+                                <p style="color: #aaa; font-size: 14px;">Transfer via DANA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-detail">
+                            <div class="detail-row">
+                                <span class="detail-label">Nomor:</span>
+                                <span class="detail-value">088227885295</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Atas Nama:</span>
+                                <span class="detail-value">Mas Mif</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Status:</span>
+                                <span class="detail-value" style="color: var(--success);">Aktif</span>
+                            </div>
+                        </div>
+                        
+                        <button class="copy-btn" data-number="088227885295">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                    
+                    <!-- GoPay -->
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <div class="payment-icon gopay-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="payment-name">GOPAY</h3>
+                                <p style="color: #aaa; font-size: 14px;">Transfer via GoPay</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-detail">
+                            <div class="detail-row">
+                                <span class="detail-label">Nomor:</span>
+                                <span class="detail-value">088227885295</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Atas Nama:</span>
+                                <span class="detail-value">Mas Mif</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Status:</span>
+                                <span class="detail-value" style="color: var(--success);">Aktif</span>
+                            </div>
+                        </div>
+                        
+                        <button class="copy-btn" data-number="088227885295">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(106, 17, 203, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid #6a11cb;">
+                    <h4 style="margin-bottom: 10px; color: white;"><i class="fas fa-info-circle"></i> Informasi Penting:</h4>
+                    <p style="color: #ccc; font-size: 15px;">
+                        Setelah melakukan transfer, segera konfirmasi melalui WhatsApp dengan mengirimkan bukti transfer beserta ID Game dan Server. Diamond akan diproses dalam 1-3 menit setelah konfirmasi.                   </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section id="steps" class="steps-section">
+        <div class="container">
+            <h2 class="section-title">Cara Order</h2>
+            
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Pilih Game & Nominal</h3>
+                    <p class="step-desc">Pilih game (ML atau FF) dan nominal diamond yang ingin dibeli</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Isi Data Game</h3>
+                    <p class="step-desc">Masukkan ID Game, Server ID, dan nickname pada form yang muncul</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Transfer Pembayaran</h3>
+                    <p class="step-desc">Transfer ke nomor DANA atau GoPay yang tertera di atas</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Konfirmasi & Proses</h3>
+                    <p class="step-desc">Kirim bukti transfer via WhatsApp, diamond akan diproses 1-3 menit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp: 0882-2788-5295</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Layanan 24 Jam</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Garansi 100% Aman</span>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 TopUpGame - Layanan Top Up Free Fire & Mobile Legends</p>
+                    <p style="margin-top: 5px; font-size: 13px;">Nomor DANA & GoPay: 088227885295 (Atas Nama: Mas Mif)</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pembelian -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Beli Diamond</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <form id="purchaseForm">
+                <div class="form-group">
+                    <label class="form-label" for="gameName">Game</label>
+                    <input class="form-input" type="text" id="gameName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="itemName">Paket Diamond</label>
+                    <input class="form-input" type="text" id="itemName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="price">Harga</label>
+                    <input class="form-input" type="text" id="price" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="playerId">ID Game</label>
+                    <input class="form-input" type="text" id="playerId" placeholder="Contoh: 123456789" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="serverId">Server ID</label>
+                    <input class="form-input" type="text" id="serverId" placeholder="Contoh: 1234" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="nickname">Nickname</label>
+                    <input class="form-input" type="text" id="nickname" placeholder="Nickname di game" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">LANJUTKAN KE PEMBAYARAN</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data untuk modal
+        let selectedGame = '';
+        let selectedItem = '';
+        let selectedPrice = '';
+        
+        // Item click handler
+        document.querySelectorAll('.item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Update data yang dipilih
+                selectedGame = this.getAttribute('data-game');
+                selectedItem = this.getAttribute('data-name');
+                selectedPrice = this.getAttribute('data-price');
+                
+                // Update modal
+                document.getElementById('gameName').value = selectedGame === 'ML' ? 'Mobile Legends' : 'Free Fire';
+                document.getElementById('itemName').value = selectedItem;
+                document.getElementById('price').value = 'Rp ' + parseInt(selectedPrice).toLocaleString('id-ID');
+                
+                // Tampilkan modal
+                document.getElementById('purchaseModal').style.display = 'flex';
+                document.getElementById('modalTitle').textContent = `Beli ${selectedItem}`;
+            });
+        });
+        
+        // Buy button click handler
+        document.querySelectorAll('.btn-buy').forEach(button => {
+            button.addEventListener('click', function() {
+                const game = this.getAttribute('data-game');
+                
+                // Set default values
+                selectedGame = game === 'Mobile Legends' ? 'ML' : 'FF';
+                selectedItem = '5 Diamond';
+                selectedPrice = game === 'Mobile Legends' ? '5000' : '2000';
+                
+                // Update modal
+                document.getElementById('gameName').value = game;
+                document.getElementById('itemName').value = selectedItem;
+                document.getElementById('price').value = game === 'Mobile Legends' ? 'Rp 5.000' : 'Rp 2.000';
+                
+                // Tampilkan modal
+                document.getElementById('purchaseModal').style.display = 'flex';
+                document.getElementById('modalTitle').textContent = `Beli Diamond ${game}`;
+            });
+        });
+        
+        // Close modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        });
+        
+        // Close modal jika klik di luar
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('purchaseModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Form submission
+        document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil data form
+            const playerId = document.getElementById('playerId').value;
+            const serverId = document.getElementById('serverId').value;
+            const nickname = document.getElementById('nickname').value;
+            
+            // Simulasi pengiriman data
+            const gameName = document.getElementById('gameName').value;
+            const itemName = document.getElementById('itemName').value;
+            const price = document.getElementById('price').value;
+            
+            // Tampilkan pesan konfirmasi
+            alert(`✅ ORDER BERHASIL DICATAT!\n\nGame: ${gameName}\nPaket: ${itemName}\nHarga: ${price}\nID Game: ${playerId}\nServer: ${serverId}\nNickname: ${nickname}\n\nSilakan transfer ke nomor DANA/GoPay yang tertera di website, lalu konfirmasi via WhatsApp dengan bukti transfer.`);
+            
+            // Reset form dan tutup modal
+            this.reset();
+            document.getElementById('purchaseModal').style.display = 'none';
+        });
+        
+        // Copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                
+                // Copy ke clipboard
+                navigator.clipboard.writeText(number)
+                    .then(() => {
+                        // Ubah teks tombol sementara
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+                        this.style.background = 'linear-gradient(135deg, #00b894, #00d4a3)';
+                        
+                        // Kembalikan setelah 2 detik
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.background = '';
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Gagal menyalin: ', err);
+                        alert('Gagal menyalin nomor, silakan salin manual.');
+                    });
+            });
+        });
+        
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
